@@ -183,7 +183,7 @@ func (a *app) unlockFromAgent() ([]byte, *vault.Vault, bool) {
 	if err != nil {
 		clear(dek)
 
-		if errors.Is(err, crypto.ErrWrongPassword) {
+		if errors.Is(err, crypto.ErrWrongPassword) || errors.Is(err, crypto.ErrCorrupted) {
 			_ = agent.Lock(a.socketPath)
 		}
 

@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 )
 
-const maxSocketPath = 108
+const maxSocketPath = 107
 
 func dataDir() (string, error) {
 	home, err := os.UserHomeDir()
