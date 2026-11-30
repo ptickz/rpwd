@@ -1,5 +1,5 @@
 // Package agent keeps the vault key in memory for one session, so the master
-// password is asked once per hour instead of on every command.
+// password is asked once per session (settings.SessionTTL) instead of on every command.
 package agent
 
 import (

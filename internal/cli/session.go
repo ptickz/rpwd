@@ -32,6 +32,7 @@ func cmdLock(a *app, args []string) error {
 
 			return nil
 		}
+
 		return err
 	}
 
@@ -158,8 +159,8 @@ func (a *app) unlock() ([]byte, *vault.Vault, error) {
 	}
 
 	if err := agent.Spawn(
-		dek, 
-		time.Now().Add(settings.SessionTTL), 
+		dek,
+		time.Now().Add(settings.SessionTTL),
 		a.socketPath,
 	); err != nil {
 		_, _ = fmt.Fprintf(a.stderr, "rpwd: warning: agent: %v\n", err)

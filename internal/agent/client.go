@@ -22,6 +22,7 @@ func call(socketPath string, req request) (response, error) {
 			if err := os.Remove(socketPath); err != nil && !errors.Is(err, fs.ErrNotExist) {
 				return response{}, fmt.Errorf("drop socket: %w", err)
 			}
+
 			return response{}, ErrNoAgent
 		} else {
 			return response{}, fmt.Errorf("socket dial: %w", err)
