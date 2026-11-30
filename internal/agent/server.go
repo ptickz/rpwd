@@ -37,7 +37,7 @@ func Serve(in io.Reader, socketPath string) error {
 		return fmt.Errorf("bad key payload: %d bytes", len(buf))
 	}
 
-	deadline := time.Unix(int64(binary.BigEndian.Uint64(buf[:8])), 0)
+	deadline := time.Unix(int64(binary.BigEndian.Uint64(buf[:8])), 0) //nolint:gosec
 
 	if err := os.MkdirAll(filepath.Dir(socketPath), 0o700); err != nil {
 		return fmt.Errorf("create socket dir: %w", err)

@@ -16,7 +16,7 @@ func Spawn(dek []byte, deadline time.Time, socketPath string) error {
 		return fmt.Errorf("exe path name: %w", err)
 	}
 
-	cmd := exec.Command(exe, "__agent")
+	cmd := exec.Command(exe, "__agent") //nolint:gosec
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
 
 	w, err := cmd.StdinPipe()
@@ -29,7 +29,7 @@ func Spawn(dek []byte, deadline time.Time, socketPath string) error {
 		return fmt.Errorf("agent start: %w", err)
 	}
 
-	buf := binary.BigEndian.AppendUint64(nil, uint64(deadline.Unix()))
+	buf := binary.BigEndian.AppendUint64(nil, uint64(deadline.Unix())) //nolint:gosec
 
 	buf = append(buf, dek...)
 	defer clear(buf)

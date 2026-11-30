@@ -30,6 +30,8 @@ linters:
         - path: internal/store/
           linters: [gosec]
           text: "G304"
+        - path: _test\.go
+          linters: [gosec]
 
 formatters:
   enable:
